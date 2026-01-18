@@ -1,0 +1,12 @@
+#include <opegl.hpp>
+
+int main() {
+  OpeGL app;
+  auto wallTexture = app.addTexture("textures/red_brick_diff_4k.jpg");
+  auto floorTexture = app.addTexture("textures/brown_floor_tiles_diff_4k.jpg");
+  auto ceilingTexture = app.addTexture("textures/plastered_wall_diff_4k.jpg");
+  app.addCube(3, 3, wallTexture);
+  app.loadLevel("resources/level.tmx", wallTexture, floorTexture,
+                ceilingTexture, 2);
+  app.run();
+}
